@@ -1,0 +1,43 @@
+name: Publish stage 6 demo
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'demo.zip.*'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: Unpack the verified demo
+        shell: bash
+        run: |
+          archive="$RUNNER_TEMP/demo.zip"
+          cat demo.zip.{001..007} > "$archive"
+          echo "8812e8cd70964e785cea99b11fce96ad71fa5a54ef79fce53462cf6393a43a77  $archive" | sha256sum --check
+          unzip -q "$archive" -d site
+          test -f site/index.html
+          test "$(find site -iname '*.mp4' | wc -l)" -eq 138
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
