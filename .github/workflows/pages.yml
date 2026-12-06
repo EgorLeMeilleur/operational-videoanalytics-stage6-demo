@@ -31,7 +31,8 @@ jobs:
           mkdir site
           git archive HEAD index.html docs data runs | tar -xf - -C site
           test -f site/index.html
-          test "$(find site -iname '*.mp4' | wc -l)" -eq 138
+          test -f site/docs/queues/operator.html
+          test "$(find site -iname '*.mp4' | wc -l)" -eq 148
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site

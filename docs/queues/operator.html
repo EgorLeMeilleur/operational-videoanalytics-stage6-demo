@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Очередь оператора · этап 6</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f2f5f4; color: #202c30; font: 16px/1.45 system-ui, sans-serif; }
+    main { width: min(1080px, 100% - 2rem); margin: 1rem auto 2rem; }
+    header, nav { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+    header { justify-content: space-between; }
+    nav { margin: 1rem 0; }
+    h1 { margin: .25rem 0; font-size: clamp(1.45rem, 3vw, 2rem); }
+    h2 { margin: 0 0 .65rem; font-size: 1.15rem; }
+    p { margin: .65rem 0; }
+    a { color: #155a54; }
+    button, select, textarea { font: inherit; padding: .4rem .6rem; border: 1px solid #859b96; border-radius: .35rem; background: white; }
+    button { cursor: pointer; }
+    button:disabled { cursor: default; }
+    button.primary { background: #155a54; color: white; border-color: #155a54; }
+    :focus-visible { outline: 2px solid #155a54; outline-offset: 3px; }
+    #choose { min-width: min(18rem, 100%); max-width: 100%; }
+    .layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(15rem, 3fr); gap: 1rem; align-items: start; }
+    .panel { background: white; border: 1px solid #bccbc7; border-radius: .55rem; padding: 1rem; }
+    .player { position: relative; overflow: hidden; background: #141a1c; border-radius: .35rem; }
+    video { display: block; width: 100%; height: clamp(15rem, 50vh, 32rem); }
+    svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    dl { display: grid; grid-template-columns: auto 1fr; column-gap: .8rem; row-gap: .35rem; margin: 0 0 1rem; }
+    dt { color: #455b56; }
+    dd { margin: 0; }
+    label { display: grid; gap: .3rem; margin: .7rem 0; }
+    textarea { resize: vertical; min-width: 0; }
+    details { margin-top: .85rem; border-top: 1px solid #d4dfda; padding-top: .75rem; }
+    summary { cursor: pointer; }
+    .muted { color: #455b56; }
+    @media (max-width: 740px) { .layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../index.html">Все очереди</a>
+    <header>
+      <h1 id="heading">Очередь оператора</h1>
+      <button id="download" type="button">Скачать решения в JSON</button>
+    </header>
+    <p id="intro"></p>
+    <nav aria-label="Навигация по очереди">
+      <button id="previous" type="button">Назад</button>
+      <select id="choose" aria-label="Карточка"></select>
+      <button id="next" type="button">Далее</button>
+      <output id="progress" aria-live="polite"></output>
+    </nav>
+    <div class="layout">
+      <section class="panel" aria-label="Видео">
+        <div class="player">
+          <video id="video" controls muted playsinline preload="metadata"></video>
+          <svg id="overlay" aria-hidden="true">
+            <rect id="box" fill="none" stroke="#75ffd6" stroke-width="3" vector-effect="non-scaling-stroke" visibility="hidden"></rect>
+          </svg>
+        </div>
+        <p id="video-error" role="status" hidden>Видео не загрузилось.</p>
+        <p><button class="primary" id="cue" type="button" disabled>К опорному кадру</button></p>
+        <p class="muted" id="instruction"></p>
+      </section>
+      <section class="panel" aria-label="Решение по карточке">
+        <h2 id="card-name"></h2>
+        <dl id="evidence"></dl>
+        <label>Решение оператора
+          <select id="verdict">
+            <option value="">Выберите решение</option>
+            <option value="confirm">Подтвердить</option>
+            <option value="dismiss">Снять карточку</option>
+            <option value="duplicate">Повтор эпизода</option>
+            <option value="uncertain">Нужна дополнительная проверка</option>
+          </select>
+        </label>
+        <label>Комментарий
+          <textarea id="comment" rows="3"></textarea>
+        </label>
+        <details id="reference-panel">
+          <summary>Открыть результат сверки</summary>
+          <p id="reference"></p>
+        </details>
+      </section>
+    </div>
+    <p class="muted" id="credit" hidden></p>
+    <noscript>Для работы с очередью включите JavaScript.</noscript>
+  </main>
+  <script src="examples.js"></script>
+  <script>
+    "use strict";
+    const get = id => document.getElementById(id);
+    const requestedTask = new URLSearchParams(location.search).get("task");
+    const task = Object.hasOwn(queues, requestedTask) ? requestedTask : "concealment";
+    const queue = queues[task];
+    const storageKey = "stage6-operator-v2/" + task;
+    let reviews = {};
+    try { reviews = JSON.parse(localStorage.getItem(storageKey)) || {}; }
+    catch { /* Reviews can still be exported in this tab. */ }
+
+    const choose = get("choose");
+    const video = get("video");
+    const cue = get("cue");
+    const box = get("box");
+    let currentCard;
+    get("heading").textContent = queue.title;
+    document.title = queue.title + " · этап 6";
+    get("intro").textContent = queue.intro;
+    get("instruction").textContent = queue.instruction;
+    cue.textContent = queue.cue;
+
+    if (queue.credits) {
+      const credit = get("credit");
+      credit.hidden = false;
+      for (const [label, url] of queue.credits) {
+        if (credit.childNodes.length) credit.append(" · ");
+        const link = document.createElement("a");
+        link.textContent = label;
+        link.href = url;
+        credit.append(link);
+      }
+    }
+
+    const groups = new Map();
+    queue.cards.forEach((card, index) => {
+      let group = groups.get(card.group);
+      if (!group) {
+        group = document.createElement("optgroup");
+        group.label = card.group;
+        groups.set(card.group, group);
+        choose.append(group);
+      }
+      group.append(new Option(card.name, index));
+    });
+
+    function render(index) {
+      currentCard = queue.cards[index];
+      choose.value = String(index);
+      get("progress").textContent = (index + 1) + " из " + queue.cards.length;
+      get("previous").disabled = index === 0;
+      get("next").disabled = index === queue.cards.length - 1;
+      get("card-name").textContent = currentCard.name;
+      get("reference").textContent = currentCard.reference;
+      get("reference-panel").open = false;
+
+      const evidence = get("evidence");
+      evidence.replaceChildren();
+      for (const [label, value] of currentCard.evidence) {
+        const term = document.createElement("dt");
+        const definition = document.createElement("dd");
+        term.textContent = label;
+        definition.textContent = value;
+        evidence.append(term, definition);
+      }
+
+      const review = reviews[currentCard.id] || {};
+      get("verdict").value = review.verdict || "";
+      get("comment").value = review.comment || "";
+      cue.disabled = true;
+      get("video-error").hidden = true;
+      video.pause();
+      box.setAttribute("visibility", "hidden");
+      video.setAttribute("aria-label", currentCard.name);
+      video.src = currentCard.video;
+    }
+
+    function updateBox() {
+      const coordinates = currentCard.box;
+      if (!coordinates || !video.videoWidth || Math.abs(video.currentTime - currentCard.seek) > .18) {
+        box.setAttribute("visibility", "hidden");
+        return;
+      }
+      const [left, top, right, bottom] = coordinates;
+      get("overlay").setAttribute("viewBox", "0 0 " + video.videoWidth + " " + video.videoHeight);
+      for (const [key, value] of Object.entries({ x: left, y: top, width: right - left, height: bottom - top })) {
+        box.setAttribute(key, value);
+      }
+      box.setAttribute("visibility", "visible");
+    }
+
+    function save() {
+      const verdict = get("verdict").value;
+      const comment = get("comment").value;
+      if (verdict || comment) reviews[currentCard.id] = { verdict, comment };
+      else delete reviews[currentCard.id];
+      try { localStorage.setItem(storageKey, JSON.stringify(reviews)); }
+      catch { /* Export still works without persistent storage. */ }
+    }
+
+    choose.addEventListener("change", () => render(choose.selectedIndex));
+    get("previous").addEventListener("click", () => render(choose.selectedIndex - 1));
+    get("next").addEventListener("click", () => render(choose.selectedIndex + 1));
+    get("verdict").addEventListener("change", save);
+    get("comment").addEventListener("input", save);
+    video.addEventListener("loadedmetadata", () => { cue.disabled = false; });
+    video.addEventListener("error", () => {
+      cue.disabled = true;
+      get("video-error").hidden = false;
+    });
+    video.addEventListener("seeked", updateBox);
+    video.addEventListener("timeupdate", updateBox);
+    cue.addEventListener("click", () => {
+      video.pause();
+      video.currentTime = Math.min(currentCard.seek, video.duration);
+      updateBox();
+    });
+    get("download").addEventListener("click", () => {
+      const decisions = queue.cards.filter(card => reviews[card.id]).map(card => ({
+        card: card.id,
+        ...reviews[card.id]
+      }));
+      const file = new Blob([JSON.stringify({ queue: task, decisions }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(file);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "stage6-" + task + "-review.json";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    render(0);
+  </script>
+</body>
+</html>
