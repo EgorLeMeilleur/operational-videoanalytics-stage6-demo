@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Слепой просмотр SCFD</title>
+<style>
+body{font:17px/1.45 system-ui;max-width:860px;margin:24px auto;padding:0 16px;color:#172332}
+video{width:100%;max-height:55vh;background:#111}button,select,input,textarea{font:inherit}
+button,select,input{padding:5px 10px}textarea{width:98%}button{cursor:pointer}
+section{margin:12px 0}label{display:inline-block;margin:4px}output{display:block}
+</style>
+<h1>Слепой просмотр SCFD</h1>
+<p>Просмотрите полный клип. Отметьте, виден ли силовой конфликт двух людей. При видимом контакте укажите участников и границы. Если начало или конец за краем клипа, запишите это в наблюдении.</p>
+<h2 id="number"></h2><video id="video" controls preload="metadata"></video>
+<section><label>Силовой конфликт <select id="verdict"><option value="">Выберите</option><option>Виден</option><option>Не виден</option><option>Неясно</option></select></label></section>
+<section><label>Начало, с <input id="startAt" type="number" min="0" step="0.01"></label><button id="markStart">Текущий кадр</button>
+<label>Конец, с <input id="endAt" type="number" min="0" step="0.01"></label><button id="markEnd">Текущий кадр</button></section>
+<label for="note">Участники, видимость и наблюдение</label><textarea id="note" rows="2"></textarea>
+<section><button id="prev">Назад</button> <button id="next">Сохранить и дальше</button> <button id="download">Скачать ответы JSON</button></section>
+<output id="status"></output>
+<script>
+const clips=["15654b41a9e0356bb8c063f5973d85bb5e6417be13afdb18a9ee1761829cae41", "1d1300f6f2027ec1ccdd48881240c0e6bd7832809db9b02babc6a179fa197c06", "9cb49614c401351ba2f1379a9efa1f2488c60789541922c01dc2bc74201969be", "7be2f7792b6681cb6cf4e36a39fae0aba3d0735e3eb3a6552832c23885219ead", "d2f65c91d33e29cb3fd749066ba683615448878c9e59d08c0f07ae94bd392a94", "f99d48ef3e19a96b9ab5c2b08db1258f4008f97e51cc6e983512359f6a3d9ed5", "212dfe04d658f15445f7afd1b7a54a2c274a91600ef4327960aadf6efd4de42c", "973722dbb6953a5be2962e72c6f274f1ce98dc639208b4fc770b6fdc46ce8b4d", "4a81c4d90e561b218852609a6fed7802c58b7d19a5a63e37760c9a4de86b0651", "892fb1d81538a72919619ddfc417b53395d4da7e2dcb6bdc72f70189aed19c3f", "889dce4977e25f101081e03197904d6221d330be81395ff49df2c1c3a7892b02", "4362d068a9d5fd9097301ebfcfc2d99c2b83c18af1fcfd07cb8b033f96d01970", "0e70173339b2ff9c35798fe451b30c4ef2832ffa26f602a87f746659443b7e47", "254449ba5e8fbd78e8cc0dabf9b71ec3f6d31684e5edb83b46f63d3f90ebf8a0", "a233f5ab8b444115a0fcf69a0563fecf787210ced801ba5ea5ff9131749490ef", "a41541b7c5c2d8fc3f471ad853d050dd8ea8645e8f23f8c927129a6b69f4869c", "71fb8f37a41e5db2a9cea4b01ba71f215786691a8fa9d256af9a0de817cf5809", "572d828b8f71e5e3732a4ef75e1321c36bcc975eab975dc05a73a6f0589d40f6", "328f963fbe39d6bd86671e325af4d7df93fc2f77f47d90cf1dadad0baf4912bf", "49378ea476ebed6b05525c3150a993ded6e041fe1b290df4f2dd2bdfce73d921", "f60d1ede3100981e49e2423c33ff0aabdd2327a8f690791cd58a0affd8d286fc", "b2fe9969cae8ba170f702ea0650e3bba7216bf20d818010083ccd28cf82a9ab1", "422ae548ea9a61a2593dd09e492fcc00161b570ed4a5f7135520e90da2561ef7", "ecb2ca5e9f048699563e104c97f21cdaa7dfcdb2301ce454ecd186f5a406b4da", "da63731e8cd1c38ebaacecb6a0c1f26111c1270ca24b2733d68d6914cd761e1d", "1c3ee78d74f9655af97a8454bcbaed39c44e6515f5622cf924fc188a05d41781", "cbec1959bc8e13ed2cb51504d203e003005480e6ae6e000a4dd91cd6180cb10b", "a9f0336a0b0b871139ce83339a4d3e684dc713294034cc895f2130612f932e24", "3a814d8a82f59b46fbafe80ae7a6fd423003f75d3d952a00e8f5b6a4363f06ad", "8586aaaa09e4500a30a263ca98837373ef505f41a94850de97feb2fdb1f8a746", "1553af7945cfc59247af4977205cf83c5ad055ae8f8818816cad811780d6cd80", "84935bf5227db671afdbf11f5089b09f955277ceed5b467d56c78d874525b8fd", "bef932c1cd42ce3db86cb1decbc5b6d4c80a801a76e44a030e4d229b4eef406b", "1db9b514bfa184c3cbbfa7cc16aae0348f8be7f02253c668c0c8437ddffcaed4"];
+const byId=id=>document.getElementById(id);
+const video=byId("video");
+const storageKey="scfd-review-v1-"+clips.join(".");
+let saved={};
+try {saved=JSON.parse(localStorage.getItem(storageKey)||"{}")} catch {}
+let index=0;
+function show(){
+  const row=saved[index]||{};
+  byId("number").textContent="Клип "+(index+1)+" из "+clips.length;
+  video.src="../../../data/processed/fight/scfd-decisions-20261205/"+clips[index]+".mp4";
+  for(const key of ["verdict","startAt","endAt","note"])byId(key).value=row[key]??"";
+  byId("prev").disabled=index===0;
+  byId("status").textContent="";
+}
+function save(){
+  const row={id:index+1,source_sha256:clips[index]};
+  for(const key of ["verdict","startAt","endAt","note"])row[key]=byId(key).value;
+  if(row.startAt!=="" && row.endAt!=="" && Number(row.endAt)<Number(row.startAt)){
+    byId("status").textContent="Конец указан раньше начала.";return false;
+  }
+  if([row.startAt,row.endAt].some(v=>v!=="" && (Number(v)<0 || Number(v)>video.duration))){
+    byId("status").textContent="Граница за пределами клипа.";return false;
+  }
+  saved[index]=row;
+  try {localStorage.setItem(storageKey,JSON.stringify(saved))} catch {}
+  return true;
+}
+byId("markStart").onclick=()=>byId("startAt").value=video.currentTime.toFixed(2);
+byId("markEnd").onclick=()=>byId("endAt").value=video.currentTime.toFixed(2);
+byId("prev").onclick=()=>{if(save() && index>0){index--;show()}};
+byId("next").onclick=()=>{
+  if(!byId("verdict").value){byId("status").textContent="Выберите ответ перед переходом.";return}
+  if(!save())return;
+  if(index<clips.length-1){index++;show()}else{byId("status").textContent="Последний ответ сохранён. Скачайте JSON."}
+};
+byId("download").onclick=()=>{
+  if(!save())return;
+  const link=document.createElement("a");
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(Object.values(saved),null,2)],{type:"application/json"}));
+  link.download="scfd-operator-review.json";link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+video.onerror=()=>byId("status").textContent="Видео недоступно. Восстановите data/processed/fight/scfd-decisions-20261205.dvc.";
+show();
+</script></html>

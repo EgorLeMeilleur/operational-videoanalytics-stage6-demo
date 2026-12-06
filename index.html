@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Демо видеоаналитики торгового зала · Этап 6</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #202c35;
+      background: #f3f5f6;
+      font: 1rem/1.55 system-ui, sans-serif;
+    }
+    main { width: min(72rem, 100% - 2rem); margin: clamp(2rem, 8vw, 6rem) auto; }
+    header { max-width: 46rem; }
+    h1 { margin: .25rem 0 1rem; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.08; }
+    header p { margin: 0 0 .5rem; color: #465965; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    article {
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+      padding: 1.4rem;
+      border: 1px solid #d5dfe4;
+      border-radius: 1rem;
+      background: #fff;
+    }
+    h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.2; }
+    article p { margin: 0 0 1rem; }
+    .note { color: #465965; font-size: .9rem; }
+    article a {
+      margin-top: auto;
+      padding: .6rem 1rem;
+      color: #fff;
+      background: #155a54;
+      border-radius: .5rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    article a:hover { background: #0d4541; }
+    article a:focus-visible { outline: 3px solid #155a54; outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p>Демонстрационная версия · этап 6</p>
+      <h1>Видеоаналитика торгового зала</h1>
+      <p>Три интерактивных экрана с сохранёнными видео и результатами анализа.
+        Выберите сценарий, проверьте фрагмент и выгрузите свою оценку в JSON.
+        Для просмотра достаточно браузера. Анализ новых записей выполняется отдельно.</p>
+    </header>
+    <section class="cards" aria-label="Сценарии демонстрации">
+      <article>
+        <h2>Сокрытие товара</h2>
+        <p>Откройте один из 18 фрагментов Agdao. Кнопка «Жест» покажет нужного человека
+          и момент действия. Укажите роль и решение по карточке.</p>
+        <a href="runs/concealment/c7-full-timed-review-20261204/operator-review.html">Открыть очередь сокрытия</a>
+      </article>
+      <article>
+        <h2>Длительное лежание</h2>
+        <p>Сравните ручную разметку с результатом триггера в двух синхронных плеерах.
+          Проверьте границы позы и ответ модели.</p>
+        <p class="note">Экран показывает 43 эпизода раннего разбора. Итоговая оценка этапа
+          использует обновлённую разметку 48 длительных эпизодов.</p>
+        <a href="docs/6week/lying/episode-review-20261203.html">Открыть проверку лежания</a>
+      </article>
+      <article>
+        <h2>Драки двух людей</h2>
+        <p>Просмотрите один из 34 клипов SCFD. Отметьте участников и границы видимого конфликта,
+          затем выгрузите оценку.</p>
+        <p class="note">Это экран ручной разметки. Результаты эксперимента с очередью Gemini
+          описаны в отчёте этапа.</p>
+        <a href="docs/6week/fight/scfd-blind-review-20261205.html">Открыть разметку драк</a>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

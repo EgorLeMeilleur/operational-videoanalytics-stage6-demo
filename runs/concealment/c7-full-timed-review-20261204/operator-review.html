@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>С7 · Замер полной очереди Agdao</title>
+<style>
+:root {font:16px/1.45 'Source Sans 3',Arial,sans-serif;color:#202c30;background:#f2f5f4}
+body {margin:auto;max-width:1050px;padding:18px} header,nav,.row {display:flex;align-items:center;flex-wrap:wrap;gap:.65rem}
+header {justify-content:space-between} h1 {font-size:1.5rem} h2 {font-size:1.15rem}
+article {background:white;border:1px solid #bccbc7;border-radius:6px;margin:12px 0;padding:14px}
+video {width:100%;display:block;background:#141a1c;max-height:52vh}
+.player {position:relative}.player svg {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+input,select,button {font:inherit;padding:5px;border:1px solid #859b96;border-radius:4px;background:white}button {cursor:pointer}
+label {display:grid;gap:3px;margin:6px 0} small {color:#455b56} .note {width:min(95%,720px)} output {font-weight:bold}
+</style>
+<header><h1>С7 · Замер полной очереди Agdao</h1><button id="export">Скачать журнал JSON</button></header>
+<nav><button id="prev">Назад</button><select id="choose" aria-label="Фрагмент"></select><button id="next">Далее</button><output id="progress"></output></nav>
+<h2 id="title"></h2><div class="player"><video id="player" controls playsinline preload="metadata"></video><svg id="overlay" aria-hidden="true"><rect id="person" fill="none" stroke="#75ffd6" stroke-width="4" visibility="hidden"/></svg></div>
+<p>Для каждого трека проверьте человека, товар и момент жеста. Кнопка жеста показывает кадр и координаты человека в исходном видео. При снятии укажите видимое основание. Время интервала указывайте в секундах от начала этого фрагмента.</p>
+<div id="cards"></div><small>Журнал сохраняется в этом браузере. Активное время учитывается при воспроизведении в видимой вкладке в фокусе. Скачайте журнал для передачи результатов.</small>
+<script type="application/json" id="data">{"id": "80560b8a1b35c13efc6d46e08bda17db371f24e341f16036d9f1dab4de9a2ebe", "segments": [{"key": "cam1-s0-1787-1998", "camera": 1, "segment": 0, "start": 1787, "end": 1998, "video": "cam1-s0-1787-1998.mp4", "sha256": "7b89c1fd8dca0891d90910504094a3187d115d2af1c2661fff3ad9fe88a3836a", "source_fragment": "cam1-s0-1517-1998", "windows": [{"id": "cam1-s0-candidate-0015", "track": 24, "start": 1787, "end": 1998, "decisions": {"hw3": "uncertain", "c3": "uncertain", "c3_no_tail": "uncertain"}, "gestures": [{"frame": 1877, "box": [812, 166, 959, 590]}]}]}, {"key": "cam1-s0-4911-5122", "camera": 1, "segment": 0, "start": 4911, "end": 5122, "video": "cam1-s0-4911-5122.mp4", "sha256": "35845e524c3ea85d83b1835ffc0cc006868532cc903b06fc31e6b49aa4af1ec7", "source_fragment": "cam1-s0-4663-5122", "windows": [{"id": "cam1-s0-candidate-0040", "track": 365, "start": 4911, "end": 5122, "decisions": {"hw3": "rejected", "c3": "invalid", "c3_no_tail": "invalid"}, "gestures": [{"frame": 5001, "box": [662, 118, 766, 269]}]}]}, {"key": "cam1-s0-6094-6305", "camera": 1, "segment": 0, "start": 6094, "end": 6305, "video": "cam1-s0-6094-6305.mp4", "sha256": "a262cfbdbcebf72ba3f70ced00ca1a79e716f53b96003b17a2a7e7a0fa7104e5", "source_fragment": "cam1-s0-6094-6305", "windows": [{"id": "cam1-s0-candidate-0046", "track": 409, "start": 6094, "end": 6305, "decisions": {"hw3": "rejected", "c3": "invalid", "c3_no_tail": "invalid"}, "gestures": [{"frame": 6184, "box": [636, 115, 729, 272]}]}]}, {"key": "cam1-s0-10480-10691", "camera": 1, "segment": 0, "start": 10480, "end": 10691, "video": "cam1-s0-10480-10691.mp4", "sha256": "78d072e35fb7cb17f075222dc94fe3eb36eff5a63abbc00868dca5bc15b788f8", "source_fragment": "cam1-s0-10480-10691", "windows": [{"id": "cam1-s0-candidate-0060", "track": 655, "start": 10480, "end": 10691, "decisions": {"hw3": "rejected", "c3": "invalid", "c3_no_tail": "invalid"}, "gestures": [{"frame": 10570, "box": [827, 219, 898, 347]}]}]}, {"key": "cam1-s0-10924-11135", "camera": 1, "segment": 0, "start": 10924, "end": 11135, "video": "cam1-s0-10924-11135.mp4", "sha256": "d361a662a112941ada255f97f72222753bd1656c002818784e4c9479b7cf2d48", "source_fragment": "cam1-s0-10769-11192", "windows": [{"id": "cam1-s0-candidate-0063", "track": 672, "start": 10924, "end": 11135, "decisions": {"hw3": "rejected", "c3": "invalid", "c3_no_tail": "invalid"}, "gestures": [{"frame": 11014, "box": [903, 232, 1005, 368]}]}]}, {"key": "cam1-s0-11924-12135", "camera": 1, "segment": 0, "start": 11924, "end": 12135, "video": "cam1-s0-11924-12135.mp4", "sha256": "2e35e65d283fe4b69e57075f1606876d138027512abc4b3615817ce8c8db1dd7", "source_fragment": "cam1-s0-11777-12135", "windows": [{"id": "cam1-s0-candidate-0068", "track": 726, "start": 11924, "end": 12135, "decisions": {"hw3": "rejected", "c3": "invalid", "c3_no_tail": "invalid"}, "gestures": [{"frame": 12014, "box": [406, 131, 502, 312]}]}]}, {"key": "cam1-s0-18126-18450", "camera": 1, "segment": 0, "start": 18126, "end": 18450, "video": "cam1-s0-18126-18450.mp4", "sha256": "fda5d87ee51962a9d0d29a835b7b336c63b99950016b37ac008f2dedfafd5490", "source_fragment": "cam1-s0-17910-18450", "windows": [{"id": "cam1-s0-candidate-0102", "track": 1299, "start": 18126, "end": 18450, "decisions": {"hw3": "rejected", "c3": "uncertain", "c3_no_tail": "uncertain"}, "gestures": [{"frame": 18216, "box": [1038, 264, 1243, 715]}, {"frame": 18384, "box": [829, 154, 989, 537]}]}]}, {"key": "cam1-s1-18728-19031", "camera": 1, "segment": 1, "start": 18728, "end": 19031, "video": "cam1-s1-18728-19031.mp4", "sha256": "22e1003eec0984ebd15ca81249add2f9ee34f36ccaf968cbccb616b4a4de19c8", "source_fragment": "cam1-s1-18728-19505", "windows": [{"id": "cam1-s1-candidate-0006", "track": 43, "start": 18728, "end": 18939, "decisions": {"hw3": "rejected", "c3": "invalid", "c3_no_tail": "invalid"}, "gestures": [{"frame": 18818, "box": [633, 118, 711, 262]}]}, {"id": "cam1-s1-candidate-0008", "track": 51, "start": 18820, "end": 19031, "decisions": {"hw3": "rejected", "c3": "invalid", "c3_no_tail": "invalid"}, "gestures": [{"frame": 18910, "box": [849, 186, 1017, 540]}]}]}, {"key": "cam1-s1-19114-19325", "camera": 1, "segment": 1, "start": 19114, "end": 19325, "video": "cam1-s1-19114-19325.mp4", "sha256": "4d8dedcbb699f95f2271707817d90cc46340e04ca30c7766a55d14d8ce3d01cc", "source_fragment": "cam1-s1-18728-19505", "windows": [{"id": "cam1-s1-candidate-0011", "track": 73, "start": 19114, "end": 19325, "decisions": {"hw3": "uncertain", "c3": "invalid", "c3_no_tail": "invalid"}, "gestures": [{"frame": 19204, "box": [878, 178, 972, 372]}]}]}, {"key": "cam1-s1-20340-20551", "camera": 1, "segment": 1, "start": 20340, "end": 20551, "video": "cam1-s1-20340-20551.mp4", "sha256": "53db54995931eb23879deaa062d7dc3a3d5a7baebd979f289027cd1bb080f987", "source_fragment": "cam1-s1-19699-20551", "windows": [{"id": "cam1-s1-candidate-0021", "track": 144, "start": 20340, "end": 20551, "decisions": {"hw3": "rejected", "c3": "invalid", "c3_no_tail": "invalid"}, "gestures": [{"frame": 20430, "box": [615, 94, 701, 315]}]}]}, {"key": "cam1-s1-24420-24631", "camera": 1, "segment": 1, "start": 24420, "end": 24631, "video": "cam1-s1-24420-24631.mp4", "sha256": "54da758c3711dfe17495f1a37fb3ec2ac0764fee23643d2c7731d59711f062b4", "source_fragment": "cam1-s1-24420-24631", "windows": [{"id": "cam1-s1-candidate-0050", "track": 537, "start": 24420, "end": 24631, "decisions": {"hw3": "rejected", "c3": "invalid", "c3_no_tail": "invalid"}, "gestures": [{"frame": 24510, "box": [421, 166, 642, 569]}]}]}, {"key": "cam1-s1-25383-25594", "camera": 1, "segment": 1, "start": 25383, "end": 25594, "video": "cam1-s1-25383-25594.mp4", "sha256": "89673a7995efb65be9af1c805335e505dd43e8d6e37d0b807dd645800fa6ce3c", "source_fragment": "cam1-s1-25383-25606", "windows": [{"id": "cam1-s1-candidate-0068", "track": 804, "start": 25383, "end": 25594, "decisions": {"hw3": "uncertain", "c3": "invalid", "c3_no_tail": "invalid"}, "gestures": [{"frame": 25473, "box": [1096, 378, 1280, 719]}]}]}, {"key": "cam1-s1-25887-26098", "camera": 1, "segment": 1, "start": 25887, "end": 26098, "video": "cam1-s1-25887-26098.mp4", "sha256": "81fb0e092a6631d7d56bc7f3511307f109a66aac63a794e56a30e19445b201b7", "source_fragment": "cam1-s1-25609-27253", "windows": [{"id": "cam1-s1-candidate-0074", "track": 838, "start": 25887, "end": 26098, "decisions": {"hw3": "uncertain", "c3": "invalid", "c3_no_tail": "invalid"}, "gestures": [{"frame": 25977, "box": [637, 67, 697, 230]}]}]}, {"key": "cam2-s0-1119-1845", "camera": 2, "segment": 0, "start": 1119, "end": 1845, "video": "cam2-s0-1119-1845.mp4", "sha256": "ff93ee34e2d304af93f1eeea366118e66a9fe2ae58c677481dc0aeccd4f9476e", "source_fragment": "cam2-s0-1119-1845", "windows": [{"id": "cam2-s0-candidate-0017", "track": 90, "start": 1119, "end": 1845, "decisions": {"hw3": "rejected", "c3": "uncertain", "c3_no_tail": "uncertain"}, "gestures": [{"frame": 1209, "box": [974, 90, 1035, 263]}, {"frame": 1341, "box": [979, 117, 1055, 257]}, {"frame": 1464, "box": [1019, 131, 1073, 259]}, {"frame": 1586, "box": [997, 134, 1064, 274]}, {"frame": 1724, "box": [993, 87, 1057, 232]}]}]}, {"key": "cam2-s0-13731-14030", "camera": 2, "segment": 0, "start": 13731, "end": 14030, "video": "cam2-s0-13731-14030.mp4", "sha256": "39849ae202820888ef6a0a3cdcbdb469ad3226933b25d8a7e0fdbae33c6a58d5", "source_fragment": "cam2-s0-13731-14030", "windows": [{"id": "cam2-s0-candidate-0085", "track": 949, "start": 13731, "end": 13942, "decisions": {"hw3": "rejected", "c3": "invalid", "c3_no_tail": "invalid"}, "gestures": [{"frame": 13821, "box": [970, 225, 1278, 720]}]}, {"id": "cam2-s0-candidate-0086", "track": 970, "start": 13819, "end": 14030, "decisions": {"hw3": "rejected", "c3": "invalid", "c3_no_tail": "invalid"}, "gestures": [{"frame": 13909, "box": [331, 144, 383, 282]}]}]}, {"key": "cam2-s0-23277-23650", "camera": 2, "segment": 0, "start": 23277, "end": 23650, "video": "cam2-s0-23277-23650.mp4", "sha256": "b1a97baa25591c46021542a05467cbe3627499f89fc76ca485d391141fba29f9", "source_fragment": "cam2-s0-23145-23650", "windows": [{"id": "cam2-s0-candidate-0169", "track": 1607, "start": 23277, "end": 23488, "decisions": {"hw3": "rejected", "c3": "invalid", "c3_no_tail": "invalid"}, "gestures": [{"frame": 23367, "box": [174, 350, 279, 445]}]}, {"id": "cam2-s0-candidate-0171", "track": 1745, "start": 23439, "end": 23650, "decisions": {"hw3": "rejected", "c3": "invalid", "c3_no_tail": "invalid"}, "gestures": [{"frame": 23529, "box": [937, 244, 1235, 717]}]}]}, {"key": "cam2-s0-24062-24393", "camera": 2, "segment": 0, "start": 24062, "end": 24393, "video": "cam2-s0-24062-24393.mp4", "sha256": "6f97e2d174fc65f37ae73e684e0aa11bb47f9db2dd4e20c28657b04d06b82620", "source_fragment": "cam2-s0-23953-24393", "windows": [{"id": "cam2-s0-candidate-0179", "track": 1811, "start": 24062, "end": 24393, "decisions": {"hw3": "rejected", "c3": "uncertain", "c3_no_tail": "uncertain"}, "gestures": [{"frame": 24152, "box": [940, 126, 1033, 267]}, {"frame": 24272, "box": [943, 117, 1031, 269]}]}]}, {"key": "cam2-s0-26875-27086", "camera": 2, "segment": 0, "start": 26875, "end": 27086, "video": "cam2-s0-26875-27086.mp4", "sha256": "d9e9ca7bdfac0183f2976e9043bfabf0ef42301e82f61d3a4f0127d2be6bb090", "source_fragment": "cam2-s0-26875-27086", "windows": [{"id": "cam2-s0-candidate-0209", "track": 2335, "start": 26875, "end": 27086, "decisions": {"hw3": "rejected", "c3": "uncertain", "c3_no_tail": "uncertain"}, "gestures": [{"frame": 26965, "box": [718, 202, 893, 663]}]}]}]}</script>
+<script>
+'use strict';
+const queue=JSON.parse(document.getElementById('data').textContent);
+const el=id=>document.getElementById(id), video=el('player');
+const storageKey='agdao-c7/'+queue.id;
+const saved=JSON.parse(localStorage.getItem(storageKey)||'{"position":0,"reviews":{},"active_ms":{}}');
+let idx=saved.position, clock=null, playing=false;
+let gesture=null;
+function drawBox(){
+  const box=el('person');
+  if(!gesture||!video.videoWidth||!video.paused||Math.abs(video.currentTime-gesture.sec)>1/60){
+    box.setAttribute('visibility','hidden');return;
+  }
+  const [x,y,right,bottom]=gesture.box;
+  el('overlay').setAttribute('viewBox',[0,0,video.videoWidth,video.videoHeight].join(' '));
+  for(const [k,v] of Object.entries({x,y,width:right-x,height:bottom-y,visibility:'visible'})) box.setAttribute(k,v);
+}
+for(const evt of ['seeked','timeupdate','play','loadedmetadata']) video.addEventListener(evt,drawBox);
+const keep=()=>localStorage.setItem(storageKey,JSON.stringify(saved));
+function tick(){
+  if(clock!==null){
+    const key=queue.segments[idx].key, now=performance.now();
+    saved.active_ms[key]=(saved.active_ms[key]||0)+(now-clock);
+    clock=now;keep();
+  }
+}
+function sync(){
+  tick();
+  clock=playing&&!video.paused&&!video.seeking&&!document.hidden&&document.hasFocus()?performance.now():null;
+}
+video.onplaying=()=>{playing=true;sync()};
+for(const evt of ['pause','ended','waiting','seeking','emptied']) video.addEventListener(evt,()=>{playing=false;sync()});
+for(const evt of ['focus','blur']) window.addEventListener(evt,sync);
+document.addEventListener('visibilitychange',sync);
+window.addEventListener('pagehide',()=>{tick();clock=null});
+setInterval(tick,1000);
+const choices={
+ role:[['unknown','Не установлена'],['customer','Покупатель'],['employee','Сотрудник']],
+ verdict:[['','Ожидает проверки'],['retain','Оставить сигнал'],['dismiss','Снять сигнал'],['uncertain','Недостаточно данных']],
+ operation:[['','Не установлена'],['basket','Корзина или тележка магазина'],['shelf','Возврат на полку'],['packing','Упаковка продавцом'],['weighing','Взвешивание'],['transfer','Передача товара'],['other','Другое']]};
+function complete(r){return r&&r.verdict&&r.reason.trim()&&(r.verdict!=='dismiss'||r.operation===''||r.interval.trim())}
+function progress(){
+  const n=Object.values(saved.reviews).filter(complete).length;
+  const total=queue.segments.reduce((a,s)=>a+s.windows.length,0);
+  el('progress').textContent='Проверено '+n+' / '+total;
+}
+function show(i){
+  video.pause();playing=false;sync();idx=i;saved.position=i;keep();
+  const s=queue.segments[i];el('choose').value=i;el('prev').disabled=i===0;el('next').disabled=i+1===queue.segments.length;
+  el('title').textContent='Камера '+s.camera+' · участок '+s.segment+' · кадры '+s.start+'–'+(s.end-1);
+  gesture=null;drawBox();video.src=s.video;el('cards').replaceChildren();
+  for(const w of s.windows){
+    const r=saved.reviews[w.id]||{role:'unknown',verdict:'',operation:'',interval:'',reason:''};
+    const card=document.createElement('article'), title=document.createElement('strong');
+    title.textContent=w.id+' · трек '+w.track+' · '+((w.start-s.start)/30).toFixed(2)+'–'+((w.end-s.start)/30).toFixed(2)+' с';
+    card.append(title);
+    const gestures=document.createElement('div');gestures.className='row';card.append(gestures);
+    const bbox=document.createElement('small');
+    for(const g of w.gestures){
+      const b=document.createElement('button'),sec=(g.frame-s.start)/30;
+      b.textContent='Жест '+sec.toFixed(2)+' с';
+      b.onclick=()=>{video.pause();gesture={sec,box:g.box};video.currentTime=sec;drawBox();bbox.textContent='Трек '+w.track+' · исходный кадр '+g.frame};
+      gestures.append(b);
+    }
+    gestures.append(bbox);
+    if(['confirmed','uncertain','invalid'].includes(w.decisions.c3)){
+      const hint=document.createElement('p');hint.textContent='Проверьте, куда попал тот же товар. Для штатной операции нужны видимое завершение и связь с этим жестом. Личную сумку или карман сотрудника учитывайте отдельно.';card.append(hint);
+    }
+    const row=document.createElement('div');row.className='row';card.append(row);
+    for(const [k,label] of Object.entries({role:'Роль',verdict:'Решение',operation:'Операция',interval:'Интервал, с',reason:'Основание решения'})){
+      const l=document.createElement('label');l.textContent=label;
+      const control=document.createElement(choices[k]?'select':'input');
+      if(choices[k]) for(const [v,t] of choices[k]) control.add(new Option(t,v));
+      control.value=r[k];control.oninput=()=>{r[k]=control.value;saved.reviews[w.id]=r;keep();progress()};
+      l.append(control);if(k==='reason'){control.className='note';card.append(l)}else row.append(l);
+    }
+    el('cards').append(card);
+  }
+  progress();
+}
+queue.segments.forEach((s,i)=>el('choose').add(new Option((i+1)+' / '+queue.segments.length+' · '+s.key,i)));
+el('choose').onchange=e=>show(Number(e.target.value));
+el('prev').onclick=()=>show(idx-1);el('next').onclick=()=>show(idx+1);
+el('export').onclick=()=>{
+  tick();const records=queue.segments.map(s=>({fragment:s.key,video_sha256:s.sha256,playback_seconds:(s.end-s.start)/30,
+    active_seconds:(saved.active_ms[s.key]||0)/1000,proposals:s.windows.map(w=>({id:w.id,track:w.track,
+      source_frames:[w.start,w.end],model:w.decisions,review:saved.reviews[w.id]||null,review_complete:Boolean(complete(saved.reviews[w.id]))}))}));
+  const url=URL.createObjectURL(new Blob([JSON.stringify({queue_sha256:queue.id,segments:records},null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download='agdao-c7-full-timed-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+show(idx);
+</script></html>
